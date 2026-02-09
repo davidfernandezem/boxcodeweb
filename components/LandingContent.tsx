@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 const LandingContent: React.FC = () => {
   const [revealedCount, setRevealedCount] = useState(0);
   const [isRevealing, setIsRevealing] = useState(false);
-  const codeDigits = ['7', '2', '8', '1'];
+  const codeDigits = ['7', '2', '8']; // Código de 3 cifras
   const currentYear = new Date().getFullYear();
 
   // URL del logo de Box optimizada para carga directa
@@ -87,7 +87,7 @@ const LandingContent: React.FC = () => {
               ))}
               {revealedCount === 0 && !isRevealing && (
                 <span className="text-[#D4AF37]/5 animate-pulse text-2xl md:text-4xl tracking-tighter self-center absolute">
-                  ••••
+                  •••
                 </span>
               )}
             </div>
@@ -98,11 +98,16 @@ const LandingContent: React.FC = () => {
             <button 
               onClick={startReveal}
               disabled={isRevealing}
-              className={`group/btn relative px-14 py-4 font-cinzel text-[10px] md:text-xs tracking-[0.6em] uppercase border border-[#D4AF37]/30 text-[#D4AF37]/80 transition-all duration-700 bg-black/40 backdrop-blur-md overflow-hidden ${isRevealing ? 'opacity-30 cursor-wait' : 'opacity-100 cursor-pointer hover:border-[#D4AF37] hover:text-[#D4AF37] hover:scale-105 active:scale-95 shadow-lg'}`}
+              className={`group/btn relative px-16 py-5 font-cinzel text-[11px] md:text-sm tracking-[0.7em] uppercase border-2 border-[#D4AF37] text-black transition-all duration-500 bg-[#D4AF37] overflow-hidden shadow-[0_0_25px_rgba(212,175,55,0.4)] animate-button-glow-pulse ${isRevealing ? 'opacity-50 cursor-wait' : 'opacity-100 cursor-pointer hover:bg-[#FFD700] hover:scale-105 active:scale-95 hover:shadow-[0_0_45px_rgba(212,175,55,0.7)]'}`}
             >
-              <span className="relative z-10">{isRevealing ? 'Descifrando' : 'Revelar Código'}</span>
-              {/* Efecto de escaneo de luz */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#D4AF37]/10 to-transparent -translate-x-full group-hover/btn:animate-shimmer pointer-events-none"></div>
+              <span className="relative z-10 font-bold">{isRevealing ? 'Descifrando' : 'Revelar Código'}</span>
+              
+              {/* Efecto de luz metálica blanca barriendo sobre el oro */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent -translate-x-full group-hover/btn:animate-shimmer-metal pointer-events-none"></div>
+              
+              {/* Brillo en las esquinas - Invertido a negro para elegancia */}
+              <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-black/30 opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+              <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-black/30 opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
             </button>
           ) : (
             <div className="py-2">
@@ -121,11 +126,24 @@ const LandingContent: React.FC = () => {
       </footer>
 
       <style>{`
-        @keyframes shimmer {
+        @keyframes shimmerMetal {
           100% { transform: translateX(100%); }
         }
-        .animate-shimmer {
-          animation: shimmer 1.5s infinite;
+        @keyframes buttonGlowPulse {
+          0%, 100% { 
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            filter: brightness(1);
+          }
+          50% { 
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.6);
+            filter: brightness(1.15);
+          }
+        }
+        .animate-shimmer-metal {
+          animation: shimmerMetal 1.8s infinite;
+        }
+        .animate-button-glow-pulse {
+          animation: buttonGlowPulse 4s ease-in-out infinite;
         }
         .flicker {
           animation: textFlicker 7s linear infinite;
